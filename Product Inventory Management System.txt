@@ -1,0 +1,454 @@
+Assignment - 19
+
+# Assignment – Product Inventory Management System (Salesforce)
+
+# What This Assignment REALLY Means
+
+You need:
+
+✅ Apex Programming
+✅ Visualforce Page
+✅ Custom Object
+✅ CRUD Operations
+
+This assignment IS a UI application.
+
+---
+
+# Final Architecture
+
+```text id="0v1vwu"
+Visualforce Page
+        ↓
+Apex Controller
+        ↓
+Salesforce Database
+```
+
+---
+
+# PHASE 1: Login
+
+1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
+2. Login to your Developer Org.
+
+---
+
+# PHASE 2: Create Custom Object
+
+## Go to:
+
+* Setup
+* Object Manager
+* Create
+* Custom Object
+
+---
+
+# Fill These Values
+
+| Field        | Value               |
+| ------------ | ------------------- |
+| Label        | Product Inventory   |
+| Plural Label | Product Inventories |
+| Record Name  | Product Name        |
+| Data Type    | Text                |
+
+## Then:
+
+* Click Save
+
+⚠️ Keep all other settings default.
+
+---
+
+# PHASE 3: Create Fields
+
+## Go to:
+
+Object Manager → Product Inventory → Fields & Relationships
+
+---
+
+# Field 1: Serial No
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value     |
+| ----------- | --------- |
+| Data Type   | Number    |
+| Field Label | Serial No |
+
+## Then:
+
+* Next
+* Decimal Places = 0
+* Next
+* Next
+* Save
+
+---
+
+# Field 2: Manufacture Date
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value            |
+| ----------- | ---------------- |
+| Data Type   | Date             |
+| Field Label | Manufacture Date |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# Field 3: Expiry Date
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value       |
+| ----------- | ----------- |
+| Data Type   | Date        |
+| Field Label | Expiry Date |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# IMPORTANT API Names
+
+After creating fields, API names MUST be:
+
+| Field Label      | API Name            |
+| ---------------- | ------------------- |
+| Serial No        | Serial_No__c        |
+| Manufacture Date | Manufacture_Date__c |
+| Expiry Date      | Expiry_Date__c      |
+
+⚠️ If different, recreate field properly.
+
+---
+
+# PHASE 4: Create Apex Class
+
+## Go to:
+
+Setup → Apex Classes → New
+
+---
+
+# Class Name
+
+```text id="eqpzyl"
+ProductInventoryController
+```
+
+⚠️ Name should be EXACTLY same.
+
+---
+
+# Remove default code and paste this
+
+```java id="lrwltw"
+public class ProductInventoryController {
+
+    public Product_Inventory__c product { get; set; }
+
+    public List<Product_Inventory__c> productList { get; set; }
+
+    public ProductInventoryController() {
+
+        product = new Product_Inventory__c();
+
+        productList = [
+            SELECT Id, Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+        ];
+    }
+
+    public void saveProduct() {
+
+        insert product;
+
+        product = new Product_Inventory__c();
+
+        productList = [
+            SELECT Id, Name,
+                   Serial_No__c,
+                   Manufacture_Date__c,
+                   Expiry_Date__c
+            FROM Product_Inventory__c
+        ];
+    }
+}
+```
+
+---
+
+# Then:
+
+* Click Save
+
+---
+
+# PHASE 5: Create Visualforce Page
+
+## Go to:
+
+Setup → Visualforce Pages → New
+
+---
+
+# Page Name
+
+```text id="u7m6ho"
+ProductInventoryPage
+```
+
+⚠️ Name should be EXACTLY same.
+
+---
+
+# Remove default code and paste this
+
+```html id="hmv01o"
+<apex:page controller="ProductInventoryController">
+
+    <apex:form>
+
+        <h2>Product Inventory Management</h2>
+
+        <apex:pageBlock title="Add Product">
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputText
+                    value="{!product.Name}"
+                    label="Product Name"/>
+
+                <apex:inputField
+                    value="{!product.Serial_No__c}"/>
+
+                <apex:inputField
+                    value="{!product.Manufacture_Date__c}"/>
+
+                <apex:inputField
+                    value="{!product.Expiry_Date__c}"/>
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Save"
+                action="{!saveProduct}"
+                rerender="table"/>
+
+        </apex:pageBlock>
+
+        <apex:pageBlock title="Product List" id="table">
+
+            <apex:pageBlockTable
+                value="{!productList}"
+                var="p">
+
+                <apex:column value="{!p.Name}"/>
+
+                <apex:column
+                    value="{!p.Serial_No__c}"/>
+
+                <apex:column
+                    value="{!p.Manufacture_Date__c}"/>
+
+                <apex:column
+                    value="{!p.Expiry_Date__c}"/>
+
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+```
+
+---
+
+# Then:
+
+* Click Save
+
+---
+
+# PHASE 6: Run the Application
+
+## After Saving:
+
+Click:
+
+```text id="ijjlwm"
+Preview
+```
+
+OR open:
+
+```text id="ckxjlwm"
+https://your-domain.visualforce.com/apex/ProductInventoryPage
+```
+
+---
+
+# What You Should Test
+
+Enter:
+
+* Product Name
+* Serial No
+* Manufacture Date
+* Expiry Date
+
+Then click:
+
+```text id="96e3af"
+Save
+```
+
+---
+
+# Expected Output
+
+✅ Product saved successfully
+✅ Product appears in table below
+
+---
+
+# What NOT To Change
+
+❌ Do NOT change:
+
+* Object name
+* API names
+* Controller name
+* Page name
+* `__c` field names
+
+---
+
+# Common Errors
+
+# Error 1:
+
+```text id="13c5w0"
+Unknown property
+```
+
+## Reason:
+
+Wrong API names.
+
+## Correct Names:
+
+```text id="vpkdzp"
+Serial_No__c
+Manufacture_Date__c
+Expiry_Date__c
+```
+
+---
+
+# Error 2:
+
+```text id="jlwm6k"
+Invalid field
+```
+
+## Reason:
+
+Field not created correctly.
+
+## Fix:
+
+Check API names.
+
+---
+
+# Error 3:
+
+Page not loading
+
+## Fix:
+
+Check Visualforce page name:
+
+```text id="2u8p4m"
+ProductInventoryPage
+```
+
+---
+
+# Viva Answer
+
+Say this:
+
+> “I created a custom object for Product Inventory, used Apex class for backend logic, and Visualforce page for frontend UI to perform inventory management operations.”
+
+---
+
+# CRUD Operations Included
+
+| Operation | Status     |
+| --------- | ---------- |
+| Create    | ✅          |
+| Read/View | ✅          |
+| Update    | ❌ Optional |
+| Delete    | ❌ Optional |
+
+⚠️ Create + View is enough to pass.
+
+---
+
+# Final Mental Model
+
+```text id="jlwm92"
+Visualforce Page
+        ↓
+Apex Controller
+        ↓
+Salesforce Database
+```
+
+---
+
+# Minimum Requirements to Pass
+
+✅ Create custom object
+✅ Create fields
+✅ Create Apex controller
+✅ Create Visualforce page
+✅ Save records
+✅ Display records
+
+DONE ✅

@@ -1,0 +1,510 @@
+Assignment - 20
+
+
+✅ Aura Component
+✅ NOT LWC
+✅ ONLY inside Salesforce Developer Org
+✅ No VS Code needed
+✅ Everything inside Developer Console
+
+So this becomes MUCH easier.
+
+You only need:
+
+1️⃣ Custom Object
+2️⃣ Aura Component
+3️⃣ Controller JS
+4️⃣ Aura Application
+
+---
+
+# 🚀 FINAL ARCHITECTURE
+
+| Part              | Purpose              |
+| ----------------- | -------------------- |
+| Employee_A Object | Store data structure |
+| Aura Component    | UI Form              |
+| JS Controller     | Validation Logic     |
+| Aura Application  | Run component        |
+
+---
+
+# 🚀 STEP 1 — CREATE OBJECT
+
+Go:
+
+Setup → Object Manager → Create → Custom Object
+
+---
+
+# Fill EXACTLY
+
+| Field        | Value         |
+| ------------ | ------------- |
+| Label        | Employee A    |
+| Plural Label | Employee As   |
+| Object Name  | Employee_A    |
+| Record Name  | Employee Name |
+| Data Type    | Text          |
+
+---
+
+# Tick
+
+✅ Allow Reports
+✅ Allow Activities
+
+---
+
+# Skip
+
+❌ Launch New Tab Wizard
+
+Click:
+
+✅ Save
+
+---
+
+# 🚀 STEP 2 — CREATE FIELDS
+
+Go:
+
+Setup → Object Manager → Employee A → Fields & Relationships → New
+
+---
+
+# 1️⃣ Employee ID
+
+Type:
+
+```text id="a1"
+Number
+```
+
+Fill:
+
+| Property       | Value  |
+| -------------- | ------ |
+| Label          | Emp Id |
+| Length         | 10     |
+| Decimal Places | 0      |
+
+Save
+
+---
+
+# 2️⃣ Salary
+
+Type:
+
+```text id="a2"
+Number
+```
+
+| Property       | Value  |
+| -------------- | ------ |
+| Label          | Salary |
+| Length         | 10     |
+| Decimal Places | 2      |
+
+Save
+
+---
+
+# 3️⃣ Email
+
+Type:
+
+```text id="a3"
+Email
+```
+
+Label:
+
+```text id="a4"
+Email
+```
+
+Save
+
+---
+
+# 4️⃣ Department
+
+Type:
+
+```text id="a5"
+Picklist
+```
+
+Values:
+
+```text id="a6"
+IT
+HR
+Finance
+Marketing
+```
+
+⚠️ One per line.
+
+Save
+
+---
+
+# 5️⃣ Joining Date
+
+Type:
+
+```text id="a7"
+Date
+```
+
+Label:
+
+```text id="a8"
+Joining Date
+```
+
+Save
+
+---
+
+# 🚀 STEP 3 — CREATE AURA COMPONENT
+
+Go:
+
+⚙️ Setup → Developer Console
+
+---
+
+# Inside Developer Console
+
+Click:
+
+```text id="a9"
+File → New → Lightning Component
+```
+
+---
+
+# Fill
+
+| Field                    | Value        |
+| ------------------------ | ------------ |
+| Lightning Component Name | employeeForm |
+
+⚠️ IMPORTANT
+
+Use EXACTLY:
+
+```text id="a10"
+employeeForm
+```
+
+Small first letter.
+
+No spaces.
+
+---
+
+# Tick
+
+✅ Lightning Page
+✅ Lightning Tab
+
+Click:
+
+✅ Submit
+
+---
+
+# 🚀 STEP 4 — PASTE COMPONENT CODE
+
+Delete existing code.
+
+Paste this COMPLETE code:
+
+```html id="a11"
+<aura:component>
+
+    <aura:attribute name="empName" type="String"/>
+    <aura:attribute name="empId" type="Integer"/>
+    <aura:attribute name="salary" type="Integer"/>
+    <aura:attribute name="email" type="String"/>
+    <aura:attribute name="department" type="String"/>
+    <aura:attribute name="joiningDate" type="Date"/>
+
+    <lightning:card title="Employee Management">
+
+        <div class="slds-p-around_medium">
+
+            <lightning:input label="Employee Name"
+                             value="{!v.empName}"/>
+
+            <lightning:input label="Employee ID"
+                             type="number"
+                             value="{!v.empId}"/>
+
+            <lightning:input label="Salary"
+                             type="number"
+                             value="{!v.salary}"/>
+
+            <lightning:input label="Email"
+                             type="email"
+                             value="{!v.email}"/>
+
+            <lightning:select label="Department"
+                              value="{!v.department}">
+
+                <option value="">-- Select Department --</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+
+            </lightning:select>
+
+            <lightning:input label="Joining Date"
+                             type="date"
+                             value="{!v.joiningDate}"/>
+
+            <lightning:button label="Save"
+                              variant="brand"
+                              onclick="{!c.validateData}"/>
+
+        </div>
+
+    </lightning:card>
+
+</aura:component>
+```
+
+---
+
+# 🚀 STEP 5 — SAVE COMPONENT
+
+Press:
+
+```text id="a12"
+Ctrl + S
+```
+
+OR click:
+
+✅ File → Save
+
+---
+
+# 🚀 STEP 6 — CREATE CONTROLLER
+
+Now in Developer Console:
+
+Click:
+
+```text id="a13"
+Controller
+```
+
+(top right side)
+
+---
+
+# Paste COMPLETE JS CODE
+
+```javascript id="a14"
+({
+    validateData : function(component, event, helper) {
+
+        var name = component.get("v.empName");
+        var id = component.get("v.empId");
+        var salary = component.get("v.salary");
+        var email = component.get("v.email");
+        var dept = component.get("v.department");
+        var joinDate = component.get("v.joiningDate");
+
+        if(name == null || name.length < 3){
+            alert("Name must contain at least 3 characters");
+            return;
+        }
+
+        if(id <= 0){
+            alert("Employee ID must be greater than 0");
+            return;
+        }
+
+        if(salary < 10000 || salary > 500000){
+            alert("Invalid Salary");
+            return;
+        }
+
+        if(email.indexOf('@') == -1){
+            alert("Invalid Email");
+            return;
+        }
+
+        if(dept == null || dept == ''){
+            alert("Department required");
+            return;
+        }
+
+        var today = new Date();
+        var jDate = new Date(joinDate);
+
+        if(jDate > today){
+            alert("Future joining date not allowed");
+            return;
+        }
+
+        alert("Employee Saved Successfully");
+    }
+})
+```
+
+---
+
+# 🚀 STEP 7 — SAVE CONTROLLER
+
+Press:
+
+```text id="a15"
+Ctrl + S
+```
+
+---
+
+# 🚀 STEP 8 — CREATE APPLICATION
+
+Now:
+
+File → New → Lightning Application
+
+---
+
+# Fill
+
+| Field            | Value       |
+| ---------------- | ----------- |
+| Application Name | EmployeeApp |
+
+Click:
+
+✅ Submit
+
+---
+
+# 🚀 STEP 9 — PASTE APPLICATION CODE
+
+Delete existing code.
+
+Paste:
+
+```html id="a16"
+<aura:application extends="force:slds">
+    <c:employeeForm/>
+</aura:application>
+```
+
+---
+
+# 🚀 STEP 10 — SAVE APPLICATION
+
+Press:
+
+```text id="a17"
+Ctrl + S
+```
+
+---
+
+# 🚀 STEP 11 — RUN APPLICATION
+
+VERY IMPORTANT.
+
+Top right:
+
+Click:
+
+```text id="a18"
+Preview
+```
+
+OR
+
+Use URL:
+
+```text id="a19"
+/c/EmployeeApp.app
+```
+
+Example:
+
+```text id="a20"
+https://yourDomain.lightning.force.com/c/EmployeeApp.app
+```
+
+---
+
+# 🚀 STEP 12 — TEST VALIDATIONS
+
+Try:
+
+| Test                 | Expected      |
+| -------------------- | ------------- |
+| Name < 3 chars       | Error alert   |
+| Negative Employee ID | Error alert   |
+| Invalid salary       | Error alert   |
+| Invalid email        | Error alert   |
+| Empty department     | Error alert   |
+| Future joining date  | Error alert   |
+| Correct data         | Success alert |
+
+---
+
+# ⚠️ IMPORTANT THING
+
+This code:
+
+✅ ONLY validates
+❌ DOES NOT save into database
+
+Because:
+
+❌ No Apex Controller
+❌ No insert query
+
+So this is:
+
+Frontend Validation Assignment
+
+NOT database storage assignment.
+
+---
+
+# ⚠️ COMMON ERRORS
+
+| Error                 | Reason                      |
+| --------------------- | --------------------------- |
+| Component not loading | Wrong component name        |
+| Preview not working   | App not saved               |
+| Controller error      | JS syntax mistake           |
+| Button not working    | Wrong onclick syntax        |
+| Blank page            | Wrong aura:application code |
+
+---
+
+# 🚀 FINAL NOMENCLATURE
+
+| Item        | Name                      |
+| ----------- | ------------------------- |
+| Object      | Employee_A__c             |
+| Component   | employeeForm              |
+| Controller  | employeeFormController.js |
+| Application | EmployeeApp.app           |
+
+---
+
+# VIVA ANSWER
+
+“This project uses Aura Components for frontend UI and JavaScript controller for client-side validation inside Salesforce Lightning framework.”

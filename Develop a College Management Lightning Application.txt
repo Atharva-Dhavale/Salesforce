@@ -1,0 +1,555 @@
+Assignment - 23
+
+# ⚠️ THIS ASSIGNMENT IS
+
+✅ Aura Lightning Application
+✅ Student + Faculty Management
+✅ Validation Rules
+✅ ONLY inside Salesforce
+✅ Using Developer Console
+✅ No VS Code needed
+
+---
+
+# 🚀 WHAT YOU WILL CREATE
+
+You will create:
+
+| Component      | Purpose            |
+| -------------- | ------------------ |
+| Student Object | Store student data |
+| Faculty Object | Store faculty data |
+| Aura Component | UI Form            |
+| JS Controller  | Validations        |
+| Aura App       | Run component      |
+
+---
+
+# 🚀 COMPLETE FLOW
+
+1️⃣ Create Student Object
+2️⃣ Create Faculty Object
+3️⃣ Create Student Fields
+4️⃣ Create Faculty Fields
+5️⃣ Create Aura Component
+6️⃣ Create JS Controller
+7️⃣ Create Lightning App
+8️⃣ Run & Test
+
+---
+
+# 🚀 STEP 1 — CREATE STUDENT OBJECT
+
+Go:
+
+Setup → Object Manager → Create → Custom Object
+
+---
+
+# Fill EXACTLY
+
+| Field        | Value        |
+| ------------ | ------------ |
+| Label        | Student A    |
+| Plural Label | Students A   |
+| Object Name  | Student_A    |
+| Record Name  | Student Name |
+| Data Type    | Text         |
+
+Tick:
+
+✅ Allow Reports
+✅ Allow Activities
+
+Click:
+
+✅ Save
+
+---
+
+# 🚀 STEP 2 — CREATE STUDENT FIELDS
+
+Go:
+
+Student A → Fields & Relationships → New
+
+---
+
+# 1️⃣ Roll Number
+
+Type:
+
+```text id="s1"
+Number
+```
+
+| Property       | Value       |
+| -------------- | ----------- |
+| Label          | Roll Number |
+| Length         | 10          |
+| Decimal Places | 0           |
+
+Save
+
+---
+
+# 2️⃣ Marks
+
+Type:
+
+```text id="s2"
+Number
+```
+
+| Property       | Value |
+| -------------- | ----- |
+| Label          | Marks |
+| Length         | 5     |
+| Decimal Places | 0     |
+
+Save
+
+---
+
+# 3️⃣ Email
+
+Type:
+
+```text id="s3"
+Email
+```
+
+Label:
+
+```text id="s4"
+Email
+```
+
+Save
+
+---
+
+# 🚀 STEP 3 — CREATE FACULTY OBJECT
+
+Go:
+
+Setup → Object Manager → Create → Custom Object
+
+---
+
+# Fill
+
+| Field        | Value        |
+| ------------ | ------------ |
+| Label        | Faculty A    |
+| Plural Label | Faculties A  |
+| Object Name  | Faculty_A    |
+| Record Name  | Faculty Name |
+| Data Type    | Text         |
+
+Click:
+
+✅ Save
+
+---
+
+# 🚀 STEP 4 — CREATE FACULTY FIELDS
+
+Go:
+
+Faculty A → Fields & Relationships → New
+
+---
+
+# 1️⃣ Faculty ID
+
+Type:
+
+```text id="s5"
+Number
+```
+
+| Property       | Value      |
+| -------------- | ---------- |
+| Label          | Faculty ID |
+| Length         | 10         |
+| Decimal Places | 0          |
+
+Save
+
+---
+
+# 2️⃣ Salary
+
+Type:
+
+```text id="s6"
+Number
+```
+
+| Property       | Value  |
+| -------------- | ------ |
+| Label          | Salary |
+| Length         | 10     |
+| Decimal Places | 2      |
+
+Save
+
+---
+
+# 3️⃣ Department
+
+Type:
+
+```text id="s7"
+Picklist
+```
+
+Values:
+
+```text id="s8"
+IT
+HR
+Finance
+Marketing
+```
+
+Save
+
+---
+
+# 4️⃣ Joining Date
+
+Type:
+
+```text id="s9"
+Date
+```
+
+Label:
+
+```text id="s10"
+Joining Date
+```
+
+Save
+
+---
+
+# 🚀 STEP 5 — CREATE LIGHTNING COMPONENT
+
+Go:
+
+⚙️ Setup → Developer Console
+
+---
+
+# Create Component
+
+File → New → Lightning Component
+
+---
+
+# Fill
+
+| Field                    | Value             |
+| ------------------------ | ----------------- |
+| Lightning Component Name | collegeManagement |
+
+Tick:
+
+✅ Lightning Page
+✅ Lightning Tab
+
+Click:
+
+✅ Submit
+
+---
+
+# 🚀 STEP 6 — PASTE COMPONENT CODE
+
+Delete old code.
+
+Paste COMPLETE code:
+
+```html id="s11"
+<aura:component>
+
+    <!-- STUDENT ATTRIBUTES -->
+
+    <aura:attribute name="studentName" type="String"/>
+    <aura:attribute name="rollNo" type="Integer"/>
+    <aura:attribute name="marks" type="Integer"/>
+    <aura:attribute name="studentEmail" type="String"/>
+
+    <!-- FACULTY ATTRIBUTES -->
+
+    <aura:attribute name="facultyName" type="String"/>
+    <aura:attribute name="facultyId" type="Integer"/>
+    <aura:attribute name="salary" type="Integer"/>
+    <aura:attribute name="department" type="String"/>
+    <aura:attribute name="joiningDate" type="Date"/>
+
+    <lightning:card title="College Management System">
+
+        <div class="slds-p-around_medium">
+
+            <h1><b>Student Details</b></h1>
+
+            <lightning:input label="Student Name"
+                             value="{!v.studentName}"/>
+
+            <lightning:input label="Roll Number"
+                             type="number"
+                             value="{!v.rollNo}"/>
+
+            <lightning:input label="Marks"
+                             type="number"
+                             value="{!v.marks}"/>
+
+            <lightning:input label="Email"
+                             type="email"
+                             value="{!v.studentEmail}"/>
+
+            <br/>
+
+            <h1><b>Faculty Details</b></h1>
+
+            <lightning:input label="Faculty Name"
+                             value="{!v.facultyName}"/>
+
+            <lightning:input label="Faculty ID"
+                             type="number"
+                             value="{!v.facultyId}"/>
+
+            <lightning:input label="Salary"
+                             type="number"
+                             value="{!v.salary}"/>
+
+            <lightning:select label="Department"
+                              value="{!v.department}">
+
+                <option value="">-- Select Department --</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+
+            </lightning:select>
+
+            <lightning:input label="Joining Date"
+                             type="date"
+                             value="{!v.joiningDate}"/>
+
+            <br/>
+
+            <lightning:button label="Save"
+                              variant="brand"
+                              onclick="{!c.validateData}"/>
+
+        </div>
+
+    </lightning:card>
+
+</aura:component>
+```
+
+Save.
+
+---
+
+# 🚀 STEP 7 — CREATE CONTROLLER
+
+Click:
+
+```text id="s12"
+Controller
+```
+
+(top right)
+
+---
+
+# Paste COMPLETE JS CODE
+
+```javascript id="s13"
+({
+    validateData : function(component, event, helper) {
+
+        // STUDENT DATA
+
+        var sname = component.get("v.studentName");
+        var roll = component.get("v.rollNo");
+        var marks = component.get("v.marks");
+        var semail = component.get("v.studentEmail");
+
+        // FACULTY DATA
+
+        var fname = component.get("v.facultyName");
+        var fid = component.get("v.facultyId");
+        var salary = component.get("v.salary");
+        var dept = component.get("v.department");
+        var joinDate = component.get("v.joiningDate");
+
+        // STUDENT VALIDATIONS
+
+        if(sname == null || sname == ''){
+            alert("Student name cannot be blank");
+            return;
+        }
+
+        if(roll <= 0){
+            alert("Roll Number must be greater than 0");
+            return;
+        }
+
+        if(marks < 0 || marks > 100){
+            alert("Marks should be between 0 and 100");
+            return;
+        }
+
+        if(semail.indexOf('@') == -1){
+            alert("Invalid Student Email");
+            return;
+        }
+
+        // FACULTY VALIDATIONS
+
+        if(fname == null || fname.length < 3){
+            alert("Faculty Name must contain at least 3 characters");
+            return;
+        }
+
+        if(fid <= 0){
+            alert("Faculty ID must be greater than 0");
+            return;
+        }
+
+        if(salary < 10000 || salary > 500000){
+            alert("Invalid Salary");
+            return;
+        }
+
+        if(dept == null || dept == ''){
+            alert("Please select department");
+            return;
+        }
+
+        var today = new Date();
+        var jDate = new Date(joinDate);
+
+        if(jDate > today){
+            alert("Future joining date not allowed");
+            return;
+        }
+
+        alert("Data Saved Successfully");
+    }
+})
+```
+
+Save.
+
+---
+
+# 🚀 STEP 8 — CREATE LIGHTNING APPLICATION
+
+Go:
+
+File → New → Lightning Application
+
+---
+
+# Fill
+
+| Field            | Value      |
+| ---------------- | ---------- |
+| Application Name | CollegeApp |
+
+Click:
+
+✅ Submit
+
+---
+
+# 🚀 STEP 9 — PASTE APPLICATION CODE
+
+Paste:
+
+```html id="s14"
+<aura:application extends="force:slds">
+    <c:collegeManagement/>
+</aura:application>
+```
+
+Save.
+
+---
+
+# 🚀 STEP 10 — RUN APPLICATION
+
+Click:
+
+```text id="s15"
+Preview
+```
+
+OR use URL:
+
+```text id="s16"
+/c/CollegeApp.app
+```
+
+---
+
+# 🚀 STEP 11 — TEST VALIDATIONS
+
+Try:
+
+| Input                  | Expected      |
+| ---------------------- | ------------- |
+| Marks > 100            | Error         |
+| Roll No ≤ 0            | Error         |
+| Email without @        | Error         |
+| Blank student name     | Error         |
+| Faculty name < 3 chars | Error         |
+| Salary > 500000        | Error         |
+| Future joining date    | Error         |
+| Correct data           | Success alert |
+
+---
+
+# ⚠️ IMPORTANT
+
+This assignment:
+
+✅ Performs validations
+❌ Does NOT store records in database
+
+Because:
+
+❌ No Apex Controller
+❌ No insert statement
+
+This is mainly:
+
+✅ Aura + JavaScript Validation Assignment
+
+---
+
+# 🚀 FINAL NOMENCLATURE
+
+| Item           | Name                           |
+| -------------- | ------------------------------ |
+| Student Object | Student_A__c                   |
+| Faculty Object | Faculty_A__c                   |
+| Component      | collegeManagement              |
+| Controller     | collegeManagementController.js |
+| Application    | CollegeApp.app                 |
+
+---
+
+# VIVA ANSWER
+
+“This application is developed using Salesforce Aura Components and JavaScript controller. It validates both student and faculty data before saving using client-side validation logic.”

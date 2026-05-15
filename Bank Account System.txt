@@ -1,0 +1,459 @@
+Assignment - 18
+
+# Assignment – Bank Account System (Console Based Salesforce)
+
+# What This Assignment REALLY Means
+
+You need to build:
+
+✅ Apex only
+✅ Console based system
+✅ Output in Debug Logs
+
+You do NOT need:
+
+❌ Visualforce
+❌ Lightning UI
+❌ Frontend
+❌ Scanner input
+
+---
+
+# Final Flow
+
+```text id="3qkp5m"
+Apex Class → Execute Anonymous → Debug Logs
+```
+
+---
+
+# PHASE 1: Login
+
+1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
+2. Login to Salesforce Developer Org.
+
+---
+
+# PHASE 2: Create Custom Object
+
+## Go to:
+
+* Setup
+* Object Manager
+* Create
+* Custom Object
+
+---
+
+# Fill These Values
+
+| Field        | Value               |
+| ------------ | ------------------- |
+| Label        | Bank Account        |
+| Plural Label | Bank Accounts       |
+| Record Name  | Account Holder Name |
+| Data Type    | Text                |
+
+## Then:
+
+* Click Save
+
+⚠️ Keep all other settings default.
+
+---
+
+# PHASE 3: Create Fields
+
+## Go to:
+
+Object Manager → Bank Account → Fields & Relationships
+
+---
+
+# Field 1: Account Number
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value          |
+| ----------- | -------------- |
+| Data Type   | Number         |
+| Field Label | Account Number |
+
+## Then:
+
+* Next
+* Decimal Places = 0
+* Next
+* Next
+* Save
+
+---
+
+# Field 2: Email
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value |
+| ----------- | ----- |
+| Data Type   | Email |
+| Field Label | Email |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# Field 3: Birth Date
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value      |
+| ----------- | ---------- |
+| Data Type   | Date       |
+| Field Label | Birth Date |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# Field 4: Department
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value      |
+| ----------- | ---------- |
+| Data Type   | Text       |
+| Field Label | Department |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# IMPORTANT API Names
+
+After creating fields, API names MUST be:
+
+| Field Label    | API Name          |
+| -------------- | ----------------- |
+| Account Number | Account_Number__c |
+| Email          | Email__c          |
+| Birth Date     | Birth_Date__c     |
+| Department     | Department__c     |
+
+⚠️ If different, recreate fields properly.
+
+---
+
+# PHASE 4: Create Apex Class
+
+## Go to:
+
+Setup → Apex Classes → New
+
+---
+
+# Class Name
+
+```text id="0o18g8"
+BankAccountManager
+```
+
+⚠️ Name should be EXACTLY same.
+
+---
+
+# Remove default code and paste this
+
+```java id="8x5iq0"
+public class BankAccountManager {
+
+    public static void addAccount() {
+
+        Bank_Account__c acc = new Bank_Account__c(
+            Account_Number__c = 1001,
+            Name = 'Rahul Sharma',
+            Email__c = 'rahul@gmail.com',
+            Birth_Date__c = Date.newInstance(2002, 5, 10),
+            Department__c = 'Finance'
+        );
+
+        insert acc;
+
+        System.debug('Bank Account Added');
+    }
+
+    public static void viewAccounts() {
+
+        List<Bank_Account__c> accList = [
+            SELECT Id, Name, Account_Number__c,
+                   Email__c, Department__c
+            FROM Bank_Account__c
+        ];
+
+        for(Bank_Account__c a : accList){
+
+            System.debug(
+                'Name: ' + a.Name +
+                ' | Department: ' + a.Department__c
+            );
+        }
+    }
+
+    public static void deleteAccount() {
+
+        Bank_Account__c acc = [
+            SELECT Id
+            FROM Bank_Account__c
+            LIMIT 1
+        ];
+
+        delete acc;
+
+        System.debug('Bank Account Deleted');
+    }
+}
+```
+
+---
+
+# Then:
+
+* Click Save
+
+---
+
+# PHASE 5: Run the Program
+
+## Open:
+
+Developer Console
+
+---
+
+# Go to:
+
+Debug → Open Execute Anonymous Window
+
+Shortcut:
+
+```text id="6n1a9t"
+Ctrl + E
+```
+
+---
+
+# Paste This
+
+```java id="n9pw3g"
+BankAccountManager.addAccount();
+
+BankAccountManager.viewAccounts();
+
+BankAccountManager.deleteAccount();
+```
+
+---
+
+# Then:
+
+✅ Tick:
+
+```text id="3v0z22"
+Open Log
+```
+
+✅ Click:
+
+```text id="3pl32u"
+Execute
+```
+
+---
+
+# PHASE 6: View Output
+
+## Open latest Debug Log
+
+Search:
+
+```text id="ee1d4h"
+USER_DEBUG
+```
+
+---
+
+# Expected Output
+
+```text id="73db97"
+Bank Account Added
+
+Name: Rahul Sharma | Department: Finance
+
+Bank Account Deleted
+```
+
+---
+
+# What Each Method Does
+
+| Method          | Purpose         |
+| --------------- | --------------- |
+| addAccount()    | Insert record   |
+| viewAccounts()  | Display records |
+| deleteAccount() | Delete record   |
+
+---
+
+# “Menu Driven” Meaning
+
+Salesforce Apex does NOT support Scanner input like Java.
+
+So:
+
+```java id="jlwm0m"
+BankAccountManager.addAccount();
+BankAccountManager.viewAccounts();
+```
+
+acts like your menu options.
+
+That is enough for examiner.
+
+---
+
+# What NOT To Do
+
+❌ No Visualforce
+❌ No Lightning
+❌ No frontend UI
+❌ No Scanner class
+
+Only:
+✅ Apex
+✅ Execute Anonymous
+✅ Debug Logs
+
+---
+
+# Common Errors
+
+# Error 1:
+
+```text id="0b26r7"
+Variable does not exist
+```
+
+## Fix:
+
+Check API names carefully.
+
+Correct names:
+
+```text id="8zjlwm"
+Account_Number__c
+Email__c
+Birth_Date__c
+Department__c
+```
+
+---
+
+# Error 2:
+
+```text id="itxj8z"
+No such column
+```
+
+## Reason:
+
+Field created incorrectly.
+
+## Fix:
+
+Recheck field API names.
+
+---
+
+# Error 3:
+
+```text id="okjlwm"
+List has no rows for assignment
+```
+
+## Reason:
+
+Trying to delete before adding data.
+
+## Fix:
+
+Run:
+
+```java id="rk4nwm"
+BankAccountManager.addAccount();
+```
+
+first.
+
+---
+
+# Viva Answer
+
+Say this:
+
+> “This is a console-based Bank Account Management System implemented using Apex. CRUD operations are executed through methods, and output is displayed using Salesforce debug logs.”
+
+---
+
+# Final Architecture
+
+```text id="g0l1he"
+Execute Anonymous
+        ↓
+Apex Class
+        ↓
+Salesforce Database
+        ↓
+Debug Logs
+```
+
+---
+
+# Minimum Requirements to Pass
+
+✅ Create custom object
+✅ Create fields
+✅ Create Apex class
+✅ Run methods
+✅ Show debug logs
+
+DONE ✅

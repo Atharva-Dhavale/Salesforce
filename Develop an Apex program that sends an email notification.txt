@@ -1,0 +1,444 @@
+Assignment - 22
+
+# Assignment: Email Notification System using Apex + Visualforce
+
+This assignment is NOT Execute Anonymous.
+
+Here you will create:
+
+✅ Apex Controller Class
+✅ Visualforce Frontend Page
+✅ Email Validation
+✅ Success/Error Message
+✅ Optional Attachment
+
+---
+
+# What You Need to Create
+
+| Component        | Name              |
+| ---------------- | ----------------- |
+| Apex Class       | `EmailController` |
+| Visualforce Page | `EmailPage`       |
+
+⚠️ Names should match properly.
+
+---
+
+# PART 1 → Create Apex Controller
+
+---
+
+## Step 1: Open Developer Console
+
+```text
+Gear Icon ⚙️
+→ Developer Console
+```
+
+---
+
+## Step 2: Create Apex Class
+
+```text
+File
+→ New
+→ Apex Class
+```
+
+---
+
+## Step 3: Fill Class Name
+
+```text
+EmailController
+```
+
+⚠️ Exact same spelling.
+
+Then click:
+
+✅ Submit
+
+---
+
+## Step 4: Remove Existing Code
+
+Delete default code completely.
+
+---
+
+## Step 5: Paste This Code
+
+```apex
+public class EmailController {
+
+    public String toAddress {get; set;}
+    public String subject {get; set;}
+    public String body {get; set;}
+    public String message {get; set;}
+
+    public void sendEmail() {
+
+        // Email validation
+        if(toAddress == null || !toAddress.contains('@')){
+            message = 'Invalid Email Address';
+            return;
+        }
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(new String[] {toAddress});
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+
+        message = 'Email Sent Successfully';
+    }
+}
+```
+
+---
+
+# Important Things
+
+## Do NOT Change
+
+```apex
+public class EmailController
+```
+
+because page controller name depends on this.
+
+---
+
+# Variables Meaning
+
+| Variable    | Purpose               |
+| ----------- | --------------------- |
+| `toAddress` | Recipient email       |
+| `subject`   | Email subject         |
+| `body`      | Email body            |
+| `message`   | Success/Error message |
+
+---
+
+# Validation Logic
+
+This line:
+
+```apex
+!toAddress.contains('@')
+```
+
+checks whether email contains `@`.
+
+If not:
+
+```text
+Invalid Email Address
+```
+
+will display.
+
+---
+
+## Step 6: Save Class
+
+Shortcut:
+
+```text
+Ctrl + S
+```
+
+OR
+
+```text
+File → Save
+```
+
+---
+
+# PART 2 → Create Visualforce Page
+
+---
+
+## Step 1: Create VF Page
+
+```text
+File
+→ New
+→ Visualforce Page
+```
+
+---
+
+## Step 2: Fill Page Name
+
+```text
+EmailPage
+```
+
+Then click:
+
+✅ OK
+
+---
+
+## Step 3: Remove Existing Code
+
+Delete everything.
+
+---
+
+## Step 4: Paste This Code
+
+```html
+<apex:page controller="EmailController">
+
+    <h2>Email Sender</h2>
+
+    <apex:form>
+
+        <apex:pageBlock title="Send Email">
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputText value="{!toAddress}" label="Recipient Email"/>
+
+                <apex:inputText value="{!subject}" label="Subject"/>
+
+                <apex:inputTextarea value="{!body}" label="Message"/>
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton value="Send Email"
+                                action="{!sendEmail}"
+                                rerender="msg"/>
+
+        </apex:pageBlock>
+
+        <apex:outputPanel id="msg">
+            <h3>{!message}</h3>
+        </apex:outputPanel>
+
+    </apex:form>
+
+</apex:page>
+```
+
+---
+
+# Important Nomenclature Rules
+
+---
+
+## Controller Name MUST Match
+
+This line:
+
+```html
+controller="EmailController"
+```
+
+must exactly match Apex class name.
+
+---
+
+## Method Name MUST Match
+
+This line:
+
+```html
+action="{!sendEmail}"
+```
+
+must exactly match method name:
+
+```apex
+public void sendEmail()
+```
+
+---
+
+## Variable Names MUST Match
+
+| VF Variable    | Apex Variable |
+| -------------- | ------------- |
+| `{!toAddress}` | `toAddress`   |
+| `{!subject}`   | `subject`     |
+| `{!body}`      | `body`        |
+| `{!message}`   | `message`     |
+
+---
+
+# What Each Tag Does
+
+| Tag                    | Purpose              |
+| ---------------------- | -------------------- |
+| `<apex:form>`          | Creates form         |
+| `<apex:inputText>`     | Input box            |
+| `<apex:inputTextarea>` | Big message box      |
+| `<apex:commandButton>` | Button               |
+| `<apex:outputPanel>`   | Shows output message |
+
+---
+
+# Step 5: Save Page
+
+```text
+Ctrl + S
+```
+
+---
+
+# PART 3 → Run the Project
+
+---
+
+## Step 1: Open Visualforce Page
+
+Click:
+
+```text
+Preview
+```
+
+OR
+
+Open URL:
+
+```text
+/apex/EmailPage
+```
+
+---
+
+# PART 4 → Test Valid Email
+
+Fill:
+
+| Field           | Example                                       |
+| --------------- | --------------------------------------------- |
+| Recipient Email | [atharva@gmail.com](mailto:atharva@gmail.com) |
+| Subject         | Test Mail                                     |
+| Message         | Hello from Salesforce                         |
+
+Click:
+
+✅ Send Email
+
+---
+
+# Expected Output
+
+```text
+Email Sent Successfully
+```
+
+Also check Gmail Inbox/Spam.
+
+---
+
+# PART 5 → Test Invalid Email
+
+Enter:
+
+```text
+atharvagmail.com
+```
+
+(no `@`)
+
+Click:
+
+✅ Send Email
+
+---
+
+# Expected Output
+
+```text
+Invalid Email Address
+```
+
+---
+
+# OPTIONAL → Add Attachment
+
+Add these lines INSIDE `sendEmail()` method.
+
+Place AFTER:
+
+```apex
+mail.setPlainTextBody(body);
+```
+
+and BEFORE:
+
+```apex
+Messaging.sendEmail
+```
+
+---
+
+## Attachment Code
+
+```apex
+Messaging.EmailFileAttachment file =
+    new Messaging.EmailFileAttachment();
+
+file.setFileName('sample.txt');
+
+file.setBody(Blob.valueOf('Hello from Salesforce'));
+
+mail.setFileAttachments(
+    new Messaging.EmailFileAttachment[] { file }
+);
+```
+
+---
+
+# What This Attachment Does
+
+| Line                   | Meaning            |
+| ---------------------- | ------------------ |
+| `setFileName()`        | Attachment name    |
+| `setBody()`            | File content       |
+| `setFileAttachments()` | Adds file to email |
+
+---
+
+# Final Flow
+
+```text
+Create Apex Class
+→ Save
+
+Create Visualforce Page
+→ Save
+
+Preview Page
+→ Fill Form
+→ Click Send Email
+
+Valid Email
+→ Email Sent Successfully
+
+Invalid Email
+→ Invalid Email Address
+```
+
+---
+
+# Common Mistakes
+
+| Mistake                  | Fix                              |
+| ------------------------ | -------------------------------- |
+| Controller name mismatch | Use `EmailController` everywhere |
+| Forgot save              | Press Ctrl + S                   |
+| Wrong method name        | Use `sendEmail`                  |
+| Missing `{! }`           | Add properly                     |
+| Invalid email            | Include `@`                      |
+| Removed semicolon `;`    | Add `;`                          |

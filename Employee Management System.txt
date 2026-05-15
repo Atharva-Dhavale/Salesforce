@@ -1,0 +1,485 @@
+Assignment - 17
+
+# Assignment 17 – Employee Management System (Simple Step-by-Step)
+
+# What This Assignment REALLY Is
+
+This assignment is:
+
+✅ Apex only
+✅ Console based
+✅ Output in Debug Logs
+
+This is NOT:
+
+❌ Visualforce
+❌ Lightning
+❌ UI screens
+❌ Scanner input like Java
+
+---
+
+# Final Flow
+
+```text
+Apex Class → Execute Anonymous → Debug Logs Output
+```
+
+---
+
+# PHASE 1: Login
+
+1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
+2. Login to your Salesforce account.
+
+---
+
+# PHASE 2: Create Custom Object
+
+## Go to:
+
+* Setup
+* Object Manager
+* Create
+* Custom Object
+
+---
+
+# Fill These Values
+
+| Field        | Value         |
+| ------------ | ------------- |
+| Label        | Employee      |
+| Plural Label | Employees     |
+| Record Name  | Employee Name |
+| Data Type    | Text          |
+
+## Then:
+
+* Click Save
+
+⚠️ Do NOT change anything else.
+
+---
+
+# PHASE 3: Create Fields
+
+## Go to:
+
+Object Manager → Employee → Fields & Relationships
+
+---
+
+# Field 1: Emp ID
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value  |
+| ----------- | ------ |
+| Data Type   | Number |
+| Field Label | Emp ID |
+
+## Then:
+
+* Next
+* Decimal Places = 0
+* Next
+* Next
+* Save
+
+---
+
+# Field 2: Email
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value |
+| ----------- | ----- |
+| Data Type   | Email |
+| Field Label | Email |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# Field 3: Birth Date
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value      |
+| ----------- | ---------- |
+| Data Type   | Date       |
+| Field Label | Birth Date |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# Field 4: Department
+
+## Click:
+
+* New
+
+## Fill:
+
+| Option      | Value      |
+| ----------- | ---------- |
+| Data Type   | Text       |
+| Field Label | Department |
+
+## Then:
+
+* Next
+* Next
+* Next
+* Save
+
+---
+
+# IMPORTANT API Names
+
+After creating fields, check API names carefully.
+
+They MUST be:
+
+| Field Label | API Name      |
+| ----------- | ------------- |
+| Emp ID      | Emp_ID__c     |
+| Email       | Email__c      |
+| Birth Date  | Birth_Date__c |
+| Department  | Department__c |
+
+⚠️ If names are wrong, delete and recreate field.
+
+---
+
+# PHASE 4: Create Apex Class
+
+## Go to:
+
+Setup → Search “Apex Classes” → Apex Classes → New
+
+---
+
+# Class Name
+
+```text
+EmployeeManager
+```
+
+⚠️ Name should be EXACTLY same.
+
+---
+
+# Remove default code and paste this
+
+```java
+public class EmployeeManager {
+
+    public static void addEmployee() {
+
+        Employee__c emp = new Employee__c(
+            Emp_ID__c = 1,
+            Name = 'Abhi',
+            Email__c = 'abhi@gmail.com',
+            Birth_Date__c = Date.newInstance(2003, 1, 1),
+            Department__c = 'IT'
+        );
+
+        insert emp;
+
+        System.debug('Employee Added');
+    }
+
+    public static void viewEmployees() {
+
+        List<Employee__c> empList = [
+            SELECT Id, Name, Emp_ID__c, Email__c, Department__c
+            FROM Employee__c
+        ];
+
+        for(Employee__c e : empList){
+
+            System.debug(
+                'Name: ' + e.Name +
+                ' | Dept: ' + e.Department__c
+            );
+        }
+    }
+
+    public static void deleteEmployee() {
+
+        Employee__c emp = [
+            SELECT Id
+            FROM Employee__c
+            LIMIT 1
+        ];
+
+        delete emp;
+
+        System.debug('Employee Deleted');
+    }
+}
+```
+
+---
+
+# Then:
+
+* Click Save
+
+---
+
+# PHASE 5: Run the Program
+
+⚠️ THIS IS THE MOST IMPORTANT PART
+
+---
+
+# Go to:
+
+* Click ⚙️ Setup
+* Open **Developer Console**
+
+---
+
+# Inside Developer Console
+
+## Go to:
+
+Debug → Open Execute Anonymous Window
+
+Shortcut:
+
+```text
+Ctrl + E
+```
+
+---
+
+# Paste this code
+
+```java
+EmployeeManager.addEmployee();
+
+EmployeeManager.viewEmployees();
+
+EmployeeManager.deleteEmployee();
+```
+
+---
+
+# Then:
+
+✅ Tick:
+
+```text
+Open Log
+```
+
+✅ Click:
+
+```text
+Execute
+```
+
+---
+
+# PHASE 6: View Output
+
+After execution:
+
+* Log window opens automatically
+
+OR
+
+Go to:
+
+* Logs
+* Double click latest log
+
+---
+
+# Search for:
+
+```text
+USER_DEBUG
+```
+
+---
+
+# Expected Output
+
+```text
+Employee Added
+
+Name: Abhi | Dept: IT
+
+Employee Deleted
+```
+
+---
+
+# What Each Method Does
+
+| Method           | Purpose         |
+| ---------------- | --------------- |
+| addEmployee()    | Insert employee |
+| viewEmployees()  | Show records    |
+| deleteEmployee() | Delete employee |
+
+---
+
+# “Menu Driven” Meaning in Salesforce
+
+In Java:
+
+```text
+1 → Add
+2 → View
+3 → Delete
+```
+
+using Scanner input.
+
+BUT Salesforce Apex DOES NOT support console input.
+
+So here:
+
+```java
+EmployeeManager.addEmployee();
+EmployeeManager.viewEmployees();
+```
+
+acts like your menu options.
+
+⚠️ THIS is what examiner expects.
+
+---
+
+# What NOT To Do
+
+❌ Do NOT create Visualforce page
+❌ Do NOT create Lightning app
+❌ Do NOT use Scanner class
+❌ Do NOT make frontend UI
+
+Only Apex + Logs.
+
+---
+
+# Common Errors
+
+# Error 1:
+
+```text
+Variable does not exist
+```
+
+## Reason:
+
+Wrong API field names.
+
+## Correct:
+
+```text
+Emp_ID__c
+Email__c
+Birth_Date__c
+Department__c
+```
+
+---
+
+# Error 2:
+
+```text
+No such column
+```
+
+## Reason:
+
+Field not created properly.
+
+## Fix:
+
+Check API names.
+
+---
+
+# Error 3:
+
+```text
+List has no rows for assignment
+```
+
+## Reason:
+
+Trying to delete before inserting.
+
+## Fix:
+
+Run:
+
+```java
+EmployeeManager.addEmployee();
+```
+
+first.
+
+---
+
+# Viva Explanation
+
+Say this:
+
+> “This is a console-based Employee Management System implemented using Apex. CRUD operations are executed through methods, and output is displayed using Salesforce debug logs.”
+
+---
+
+# Short Architecture
+
+```text
+Execute Anonymous
+        ↓
+Apex Class
+        ↓
+Salesforce Database
+        ↓
+Debug Logs Output
+```
+
+---
+
+# Minimal Requirements to Pass
+
+✅ Create Employee object
+✅ Create fields
+✅ Create Apex class
+✅ Run methods
+✅ Show debug output
+
+DONE ✅

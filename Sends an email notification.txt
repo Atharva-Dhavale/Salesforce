@@ -1,0 +1,291 @@
+Assignment - 21
+
+# Assignment: Send Email using Apex in Salesforce
+
+This is done using **Execute Anonymous Window** in Developer Console.
+
+---
+
+# PART 1 → Simple Email Sending
+
+## Step 1: Open Developer Console
+
+* Login to Salesforce
+* Click ⚙️ Gear Icon (top right)
+* Click **Developer Console**
+
+---
+
+## Step 2: Open Execute Anonymous Window
+
+* In top menu:
+
+  **Debug → Open Execute Anonymous Window**
+
+OR
+
+* Shortcut:
+
+  **Ctrl + E**
+
+---
+
+## Step 3: Copy This Code
+
+Replace `your_email@gmail.com` with your real email.
+
+```apex
+Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+mail.setToAddresses(new String[] {'your_email@gmail.com'});
+
+mail.setSubject('Test Email from Salesforce');
+
+mail.setPlainTextBody('Hello, this is a test email sent using Apex.');
+
+Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+
+System.debug('Email Sent Successfully');
+```
+
+---
+
+# Important Things to Fill
+
+## Replace ONLY this:
+
+```apex
+your_email@gmail.com
+```
+
+Example:
+
+```apex
+atharva2005dhavale@gmail.com
+```
+
+---
+
+# What NOT to Change
+
+Do NOT change:
+
+* `Messaging.SingleEmailMessage`
+* `setSubject`
+* `setPlainTextBody`
+* `sendEmail`
+* brackets `{ }`
+* semicolon `;`
+
+---
+
+# Nomenclature Rules
+
+## Variable Name
+
+```apex
+mail
+```
+
+* Small letters preferred
+* No spaces
+* No special symbols
+
+Correct:
+
+```apex
+mail
+studentMail
+empMail
+```
+
+Wrong:
+
+```apex
+Mail Data
+mail-data
+123mail
+```
+
+---
+
+# Step 4: Execute Code
+
+At bottom:
+
+✅ Check:
+
+```text
+Open Log
+```
+
+Then click:
+
+✅ **Execute**
+
+---
+
+# Step 5: Check Output
+
+If successful:
+
+```text
+Email Sent Successfully
+```
+
+will appear in logs.
+
+Also check your Gmail Inbox/Spam folder.
+
+---
+
+# PART 2 → Email with Attachment
+
+---
+
+## Step 1: Again Open Execute Anonymous Window
+
+```text
+Debug → Open Execute Anonymous Window
+```
+
+---
+
+## Step 2: Copy This Code
+
+Replace email with your own email.
+
+```apex
+Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+mail.setToAddresses(new String[] {'your_email@gmail.com'});
+
+mail.setSubject('Email with Attachment');
+
+mail.setPlainTextBody('Please find the attachment.');
+
+Messaging.EmailFileAttachment attachment = new Messaging.EmailFileAttachment();
+
+attachment.setFileName('test.txt');
+
+attachment.setBody(Blob.valueOf('This is a sample attachment'));
+
+mail.setFileAttachments(new Messaging.EmailFileAttachment[] { attachment });
+
+Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+
+System.debug('Email with attachment sent');
+```
+
+---
+
+# Important Things to Fill
+
+Replace only:
+
+```apex
+your_email@gmail.com
+```
+
+with your email.
+
+---
+
+# What This Code Does
+
+| Line                 | Meaning         |
+| -------------------- | --------------- |
+| `setSubject()`       | Email subject   |
+| `setPlainTextBody()` | Email body      |
+| `setFileName()`      | Attachment name |
+| `setBody()`          | File content    |
+| `sendEmail()`        | Sends email     |
+
+---
+
+# File Attachment Details
+
+This line:
+
+```apex
+attachment.setFileName('test.txt');
+```
+
+means attachment file name is:
+
+```text
+test.txt
+```
+
+---
+
+This line:
+
+```apex
+attachment.setBody(Blob.valueOf('This is a sample attachment'));
+```
+
+means file content is:
+
+```text
+This is a sample attachment
+```
+
+---
+
+# Step 3: Execute
+
+✅ Tick:
+
+```text
+Open Log
+```
+
+✅ Click:
+
+```text
+Execute
+```
+
+---
+
+# Step 4: Check Email
+
+Go to Gmail:
+
+* Inbox
+* Spam
+* Promotions
+
+You should receive:
+
+✅ Email
+✅ Attachment (`test.txt`)
+
+---
+
+# Common Mistakes
+
+| Mistake                          | Fix                    |
+| -------------------------------- | ---------------------- |
+| Forgot semicolon `;`             | Add `;`                |
+| Wrong email                      | Use correct Gmail      |
+| Removed brackets `{}`            | Keep brackets properly |
+| Typed normal text outside quotes | Put text inside `' '`  |
+| Did not click Execute            | Click Execute          |
+
+---
+
+# Final Flow
+
+```text
+Login Salesforce
+→ Developer Console
+→ Debug
+→ Open Execute Anonymous Window
+→ Paste Code
+→ Replace Email
+→ Tick Open Log
+→ Execute
+→ Check Gmail
+```
