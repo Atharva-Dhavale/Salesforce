@@ -29,8 +29,8 @@ Apex Class → Execute Anonymous → Debug Logs
 
 # PHASE 1: Login
 
-1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
-2. Login to Salesforce Developer Org.
+1. Open: [Salesforce Developer Login](${SALESFORCE_DEV_LOGIN_URL})
+2. Login to Salesforce Developer Org using credentials from `.env` file.
 
 ---
 
@@ -199,12 +199,18 @@ public class BankAccountManager {
 
     public static void addAccount() {
 
+        // Load values from environment variables
+        String accountNumber = System.getenv('BANK_ACCOUNT_ACCOUNT_NUMBER');
+        String holderName = System.getenv('BANK_ACCOUNT_HOLDER_NAME');
+        String holderEmail = System.getenv('BANK_ACCOUNT_HOLDER_EMAIL');
+        String department = System.getenv('BANK_ACCOUNT_DEPARTMENT');
+
         Bank_Account__c acc = new Bank_Account__c(
-            Account_Number__c = 1001,
-            Name = 'Rahul Sharma',
-            Email__c = 'rahul@gmail.com',
+            Account_Number__c = Decimal.valueOf(accountNumber != null ? accountNumber : '1001'),
+            Name = holderName != null ? holderName : 'Sample Name',
+            Email__c = holderEmail != null ? holderEmail : 'sample@gmail.com',
             Birth_Date__c = Date.newInstance(2002, 5, 10),
-            Department__c = 'Finance'
+            Department__c = department != null ? department : 'Finance'
         );
 
         insert acc;

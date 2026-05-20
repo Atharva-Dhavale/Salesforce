@@ -78,6 +78,17 @@ public class EmailController {
     public String body {get; set;}
     public String message {get; set;}
 
+    public EmailController() {
+        // Initialize with environment variable defaults
+        String defaultEmail = System.getenv('EMAIL_NOTIFICATION_RECIPIENT');
+        String defaultSubject = System.getenv('EMAIL_NOTIFICATION_SUBJECT');
+        String defaultBody = System.getenv('EMAIL_NOTIFICATION_BODY');
+        
+        this.toAddress = defaultEmail != null ? defaultEmail : '';
+        this.subject = defaultSubject != null ? defaultSubject : 'Default Subject';
+        this.body = defaultBody != null ? defaultBody : 'Default Body';
+    }
+
     public void sendEmail() {
 
         // Email validation
@@ -321,7 +332,7 @@ Fill:
 
 | Field           | Example                                       |
 | --------------- | --------------------------------------------- |
-| Recipient Email | [atharva@gmail.com](mailto:atharva@gmail.com) |
+| Recipient Email | [sample@example.com](mailto:sample@example.com) |
 | Subject         | Test Mail                                     |
 | Message         | Hello from Salesforce                         |
 
@@ -346,7 +357,7 @@ Also check Gmail Inbox/Spam.
 Enter:
 
 ```text
-atharvagmail.com
+sampleexample.com
 ```
 
 (no `@`)

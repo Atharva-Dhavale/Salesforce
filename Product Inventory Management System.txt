@@ -29,8 +29,8 @@ Salesforce Database
 
 # PHASE 1: Login
 
-1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
-2. Login to your Developer Org.
+1. Open: [Salesforce Developer Login](${SALESFORCE_DEV_LOGIN_URL})
+2. Login to your Developer Org using credentials from `.env` file.
 
 ---
 

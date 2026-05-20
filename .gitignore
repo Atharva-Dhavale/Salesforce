@@ -1,0 +1,59 @@
+# Environment Variables - NEVER commit these files with real credentials!
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Environment Variable Backups
+*.env.bak
+*.env.backup
+.env.old
+
+# Credentials and Secrets
+credentials.json
+secrets.json
+credentials/
+secrets/
+.credentials
+.secrets
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.log
+
+# Node modules (if using Node.js)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+ENV/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.class
+*.jar
+*.war
+
+# Salesforce specific
+.sfdx/
+.sf/
+sfdx-project.json

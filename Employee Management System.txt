@@ -29,8 +29,8 @@ Apex Class → Execute Anonymous → Debug Logs Output
 
 # PHASE 1: Login
 
-1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
-2. Login to your Salesforce account.
+1. Open: [Salesforce Developer Login](${SALESFORCE_DEV_LOGIN_URL})
+2. Login to your Salesforce account using credentials from `.env` file.
 
 ---
 
@@ -201,12 +201,18 @@ public class EmployeeManager {
 
     public static void addEmployee() {
 
+        // Load values from environment variables
+        String empId = System.getenv('EMPLOYEE_ID');
+        String empName = System.getenv('EMPLOYEE_NAME');
+        String empEmail = System.getenv('EMPLOYEE_SAMPLE_EMAIL');
+        String empDept = System.getenv('EMPLOYEE_DEPARTMENT');
+
         Employee__c emp = new Employee__c(
-            Emp_ID__c = 1,
-            Name = 'Abhi',
-            Email__c = 'abhi@gmail.com',
+            Emp_ID__c = Integer.valueOf(empId != null ? empId : '1'),
+            Name = empName != null ? empName : 'Sample Employee',
+            Email__c = empEmail != null ? empEmail : 'employee@gmail.com',
             Birth_Date__c = Date.newInstance(2003, 1, 1),
-            Department__c = 'IT'
+            Department__c = empDept != null ? empDept : 'IT'
         );
 
         insert emp;

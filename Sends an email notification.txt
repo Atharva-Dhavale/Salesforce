@@ -32,16 +32,16 @@ OR
 
 ## Step 3: Copy This Code
 
-Replace `your_email@gmail.com` with your real email.
+Use the value from `EMAIL_NOTIFICATION_RECIPIENT` in your local `.env` file.
 
 ```apex
 Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
 
-mail.setToAddresses(new String[] {'your_email@gmail.com'});
+mail.setToAddresses(new String[] {System.getenv('EMAIL_NOTIFICATION_RECIPIENT') != null ? System.getenv('EMAIL_NOTIFICATION_RECIPIENT') : 'your_email@gmail.com'});
 
-mail.setSubject('Test Email from Salesforce');
+mail.setSubject(System.getenv('EMAIL_NOTIFICATION_SUBJECT') != null ? System.getenv('EMAIL_NOTIFICATION_SUBJECT') : 'Test Email from Salesforce');
 
-mail.setPlainTextBody('Hello, this is a test email sent using Apex.');
+mail.setPlainTextBody(System.getenv('EMAIL_NOTIFICATION_BODY') != null ? System.getenv('EMAIL_NOTIFICATION_BODY') : 'Hello, this is a test email sent using Apex.');
 
 Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
 
@@ -55,13 +55,13 @@ System.debug('Email Sent Successfully');
 ## Replace ONLY this:
 
 ```apex
-your_email@gmail.com
+${EMAIL_NOTIFICATION_RECIPIENT}
 ```
 
 Example:
 
 ```apex
-atharva2005dhavale@gmail.com
+sample@example.com
 ```
 
 ---
@@ -158,17 +158,18 @@ Replace email with your own email.
 ```apex
 Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
 
-mail.setToAddresses(new String[] {'your_email@gmail.com'});
+String recipientEmail = System.getenv('EMAIL_NOTIFICATION_RECIPIENT') != null ? System.getenv('EMAIL_NOTIFICATION_RECIPIENT') : 'your_email@gmail.com';
+mail.setToAddresses(new String[] {recipientEmail});
 
-mail.setSubject('Email with Attachment');
+mail.setSubject(System.getenv('EMAIL_ATTACHMENT_FILENAME') != null ? 'Email with ' + System.getenv('EMAIL_ATTACHMENT_FILENAME') : 'Email with Attachment');
 
 mail.setPlainTextBody('Please find the attachment.');
 
 Messaging.EmailFileAttachment attachment = new Messaging.EmailFileAttachment();
 
-attachment.setFileName('test.txt');
+attachment.setFileName(System.getenv('EMAIL_ATTACHMENT_FILENAME') != null ? System.getenv('EMAIL_ATTACHMENT_FILENAME') : 'test.txt');
 
-attachment.setBody(Blob.valueOf('This is a sample attachment'));
+attachment.setBody(Blob.valueOf(System.getenv('EMAIL_ATTACHMENT_CONTENT') != null ? System.getenv('EMAIL_ATTACHMENT_CONTENT') : 'This is a sample attachment'));
 
 mail.setFileAttachments(new Messaging.EmailFileAttachment[] { attachment });
 

@@ -4,9 +4,9 @@ Assignment - 16
 
 ## PHASE 1: Login
 
-1. Open: [Salesforce Developer Login](https://developer.salesforce.com?utm_source=chatgpt.com)
+1. Open: [Salesforce Developer Login](${SALESFORCE_DEV_LOGIN_URL})
 2. Click **Login**
-3. Login using your Salesforce Developer account.
+3. Login using your Salesforce Developer account from `.env` file.
 
 ---
 
